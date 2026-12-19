@@ -2,7 +2,7 @@
 
 <head>
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  <script src="https://www.jq22.com/jquery/jquery-1.10.2.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
   <script src="./love_files/text_cloud.js"></script>
   <style type="text/css">
     @import url("https://fonts.googleapis.com/css?family=Montserrat:200,300,400,600");
@@ -110,6 +110,8 @@
       transform: translate(-50%, -50%);
       width: 440px;
       height: 430px;
+      object-fit: cover;
+      border-radius: 8px;
     }
 
     #pinkboard {
@@ -301,7 +303,7 @@
     <h1 class="STARDUST2">玉玲-相遇是缘</h1>
     <h3 class="STARDUST3">L O V E <strong>&nbsp;</strong> Y O U </h3>
     <!-- 爱心html -->
-    <img class="img" src="https://file.zhiniceshi.com/temp/bp.png">
+    <img class="img" src="./love_files/love.jpg">
     <canvas id="pinkboard" width="1435" height="429"></canvas>
     <h4 id="durInfo">&nbsp;&nbsp;</h4>
   </div>
@@ -983,7 +985,7 @@
       canva.setAttribute("height", height);
     }
   </script>
-  <audio autoplay id="audio" loop preload src="http://file.zhiniceshi.com/voice/renxi.mp3"></audio>
+  <audio autoplay id="audio" loop preload src="./love_files/renxi.mp3"></audio>
 </body><!-- 星团js -->
 
 </html>
