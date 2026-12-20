@@ -310,9 +310,36 @@
   </div>
 
   <script>
-    var audio = document.getElementById("audio");
-    if (audio && audio.paused) {
-        audio.play();
+    // <audio> 标签在页面末尾，脚本执行时还没解析出来，必须等 DOM 加载完再取
+    var audio = null;
+    function initAudio() {
+      audio = document.getElementById("audio");
+      if (!audio) { return; }
+      // 浏览器禁止未经用户交互的自动播放，被拦截时在点击/触摸/按键后启动
+      function startAudio() {
+        if (audio.paused) {
+          var p = audio.play();
+          if (p && p.catch) { p.catch(function () {}); }
+        }
+      }
+      var musicHint = document.createElement("div");
+      musicHint.innerHTML = "🎵 点击开启音乐";
+      musicHint.style.cssText = "position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;color:#ff7eb3;font-size:14px;letter-spacing:2px;cursor:pointer;opacity:0;transition:opacity .5s;pointer-events:none;";
+      document.body.appendChild(musicHint);
+      startAudio();
+      // 监听器常驻：播放中途被打断（来电、切换音频设备等）后，下次交互还能恢复
+      ["click", "touchstart", "keydown"].forEach(function (e) {
+        document.addEventListener(e, startAudio, { capture: true, passive: true });
+      });
+      audio.addEventListener("playing", function () { musicHint.style.opacity = "0"; });
+      audio.addEventListener("pause", function () { musicHint.style.opacity = "1"; });
+      // 自动播放被拦截时才显示提示
+      setTimeout(function () { if (audio.paused) { musicHint.style.opacity = "1"; } }, 800);
+    }
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initAudio);
+    } else {
+      initAudio();
     }
     function paddingLeft(str,fillStr,length){
       let value = str + "";
